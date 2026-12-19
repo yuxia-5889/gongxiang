@@ -1,0 +1,108 @@
+{
+  "name": "agency-orchestrator-desktop",
+  "private": true,
+  "version": "0.4.16",
+  "description": "Agency Orchestrator — desktop app (Electron)",
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --config electron-builder.config.cjs",
+    "dist:mac": "electron-builder --mac --config electron-builder.config.cjs",
+    "dist:win": "electron-builder --win --config electron-builder.config.cjs"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.jnmetacode.agency-orchestrator",
+    "productName": "Agency Orchestrator",
+    "afterSign": "scripts/afterSign.cjs",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs"
+    ],
+    "npmRebuild": false,
+    "extraResources": [
+      {
+        "from": "../web",
+        "to": "app/web"
+      },
+      {
+        "from": "../website/dist",
+        "to": "app/website/dist"
+      },
+      {
+        "from": "../dist",
+        "to": "app/dist"
+      },
+      {
+        "from": "../workflows",
+        "to": "app/workflows"
+      },
+      {
+        "from": "../agency-agents",
+        "to": "app/agency-agents"
+      },
+      {
+        "from": "../package.json",
+        "to": "app/package.json"
+      },
+      {
+        "from": "../node_modules",
+        "to": "app/node_modules",
+        "filter": [
+          "**/*",
+          "!typescript/**",
+          "!.bin/tsc",
+          "!.bin/tsserver",
+          "!@types/**",
+          "!tsx/**",
+          "!esbuild/**",
+          "!@esbuild/**",
+          "!.bin/tsx",
+          "!.bin/esbuild",
+          "!agency-agents-ar/**",
+          "!agency-agents-id/**",
+          "!agency-agents-ko/**",
+          "!agency-agents-pt-br/**",
+          "!agency-agents-ru/**"
+        ]
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.developer-tools",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "identity": null
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
